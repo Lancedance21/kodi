@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Суд Божий по приколу</title>
+  <style>
+    :root {
+      --bg1: #fff0f6;
+      --bg2: #ffe4ec;
+      --bg3: #f9d7ff;
+      --card: rgba(255,255,255,0.82);
+      --text: #5a2a46;
+      --accent: #ff5fa2;
+      --accent-dark: #e13d84;
+      --gold: #ffd76f;
+      --shadow: 0 20px 45px rgba(164, 65, 117, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.8), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.65), transparent 20%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.65) 0 2px, transparent 3px),
+        radial-gradient(circle at 25% 60%, rgba(255,255,255,0.45) 0 3px, transparent 4px),
+        radial-gradient(circle at 75% 25%, rgba(255,255,255,0.45) 0 2px, transparent 4px),
+        radial-gradient(circle at 85% 70%, rgba(255,255,255,0.55) 0 3px, transparent 5px);
+      opacity: 0.9;
+      animation: twinkle 5s linear infinite;
+    }
+
+    body::after {
+      background: linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(255,255,255,0));
+      mix-blend-mode: screen;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: translateY(0px); opacity: 0.75; }
+      50% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .center-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(92vw, 700px);
+      padding: 28px 26px 30px;
+      border-radius: 30px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.7);
+      z-index: 20;
+      text-align: center;
+    }
+
+    .crown {
+      font-size: 40px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 6px 10px rgba(255, 211, 95, 0.55));
+      animation: bob 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.1;
+      color: #7a2954;
+    }
+
+    .subtitle {
+      margin: 12px auto 20px;
+      max-width: 560px;
+      font-size: clamp(15px, 2.1vw, 18px);
+      color: #8b4f70;
+      line-height: 1.55;
+    }
+
+    .question-box {
+      margin: 18px auto 20px;
+      padding: 18px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255, 225, 239, 0.75));
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .question-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #c15a88;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .question {
+      font-size: clamp(24px, 3.6vw, 36px);
+      font-weight: 800;
+      color: #66233e;
+      margin: 0;
+    }
+
+    .buttons-wrap {
+      position: relative;
+      min-height: 90px;
+      margin-top: 10px;
+    }
+
+    .main-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 5;
+    }
+
+    .btn {
+      border: 0;
+      outline: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 16px 24px;
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 12px 24px rgba(199, 67, 124, 0.22);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #ff69b4, #ff8fbf);
+      color: white;
+    }
+
+    .yes-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 30px rgba(199, 67, 124, 0.28);
+    }
+
+    .no-btn {
+      position: fixed;
+      left: calc(50% + 115px);
+      top: calc(50% + 118px);
+      z-index: 40;
+      background: linear-gradient(135deg, #fff, #ffeef5);
+      color: #c54a80;
+      border: 2px dashed rgba(197, 74, 128, 0.35);
+      white-space: nowrap;
+    }
+
+    .notice {
+      margin-top: 18px;
+      min-height: 34px;
+      font-weight: 700;
+      color: #a24471;
+      font-size: 16px;
+    }
+
+    .footer-joke {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #b66b8f;
+      opacity: 0.95;
+    }
+
+    .floating-sin,
+    .floating-sticker,
+    .falling-item,
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .floating-sin {
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.52);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: 0 12px 25px rgba(168, 72, 116, 0.09);
+      backdrop-filter: blur(8px);
+      font-weight: 700;
+      color: #8b3d64;
+      font-size: clamp(12px, 1.3vw, 14px);
+      max-width: 230px;
+      animation: drift var(--dur, 8s) ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+      100% { transform: translate3d(var(--x, 16px), var(--y, -14px), 0) rotate(2deg); }
+    }
+
+    .floating-sticker {
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      color: white;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      box-shadow: 0 16px 30px rgba(114, 51, 124, 0.18);
+      backdrop-filter: blur(10px);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      animation: stickerFloat var(--stickerDur, 6s) ease-in-out infinite alternate;
+    }
+
+    .sticker-a {
+      background: linear-gradient(135deg, rgba(96, 56, 255, 0.82), rgba(255, 94, 177, 0.82));
+      width: 120px;
+      height: 120px;
+      font-size: 20px;
+    }
+
+    .sticker-b {
+      background: linear-gradient(135deg, rgba(42, 132, 255, 0.82), rgba(114, 226, 255, 0.82));
+      width: 100px;
+      height: 100px;
+      font-size: 16px;
+    }
+
+    .sticker-c {
+      background: linear-gradient(135deg, rgba(255, 171, 71, 0.88), rgba(255, 105, 180, 0.82));
+      width: 138px;
+      height: 82px;
+      border-radius: 28px;
+      font-size: 17px;
+    }
+
+    @keyframes stickerFloat {
+      0% { transform: translateY(0) rotate(-5deg) scale(1); }
+      100% { transform: translateY(-14px) rotate(5deg) scale(1.04); }
+    }
+
+    .falling-item {
+      top: -10vh;
+      font-size: var(--size, 24px);
+      animation: fall linear forwards;
+      filter: drop-shadow(0 4px 10px rgba(255, 105, 180, 0.28));
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-15vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0.92;
+      }
+    }
+
+    .sparkle {
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, rgba(255,255,255,1), rgba(255,255,255,0));
+      border-radius: 50%;
+      animation: sparkleBlink var(--blink, 2.6s) ease-in-out infinite;
+    }
+
+    @keyframes sparkleBlink {
+      0%, 100% { transform: scale(0.7); opacity: 0.45; }
+      50% { transform: scale(1.8); opacity: 1; }
+    }
+
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      background: rgba(255, 236, 245, 0.62);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+    }
+
+    .success-overlay.show {
+      display: flex;
+      animation: fadeIn .3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .success-card {
+      width: min(92vw, 560px);
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: 30px;
+      box-shadow: 0 20px 45px rgba(156, 61, 118, 0.2);
+      padding: 30px 24px;
+      text-align: center;
+      color: #7b2d58;
+    }
+
+    .success-card h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 38px);
+    }
+
+    .success-card p {
+      margin: 0 0 18px;
+      line-height: 1.6;
+      font-size: 17px;
+    }
+
+    .close-btn {
+      background: linear-gradient(135deg, #ff73b7, #ffa2cb);
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      body { overflow: hidden; }
+
+      .center-card {
+        width: min(94vw, 680px);
+        padding: 22px 18px 24px;
+      }
+
+      .floating-sin {
+        max-width: 160px;
+        font-size: 12px;
+      }
+
+      .no-btn {
+        left: auto;
+        top: auto;
+        right: 20px;
+        bottom: 22px;
+      }
+
+      .sticker-a { width: 88px; height: 88px; font-size: 16px; }
+      .sticker-b { width: 76px; height: 76px; font-size: 13px; }
+      .sticker-c { width: 112px; height: 70px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="center-card">
+      <div class="crown">👑✨💖</div>
+      <h1>Суд по великим грехам</h1>
+      <p class="subtitle">
+        Экстренная проверка на верность, лояльность и общее отсутствие коварства.
+        Ответ даёт только один шанс на искупление.
+      </p>
+
+      <div class="question-box">
+        <div class="question-label">Вопрос века</div>
+        <p class="question">Ты предатель и иуда?</p>
+      </div>
+
+      <div class="buttons-wrap">
+        <div class="main-actions">
+          <button class="btn yes-btn" id="yesBtn">Да, я иуда, прости мой господин 💔</button>
+        </div>
+      </div>
+
+      <div class="notice" id="notice">Подсказка: вторая кнопка слишком гордая, чтобы стоять спокойно.</div>
+      <div class="footer-joke">Страница создана по законам прикола, любви и драматизма.</div>
+    </div>
+
+    <button class="btn no-btn" id="noBtn">Нет, я королева 👑</button>
+
+    <div class="floating-sin" style="top: 8%; left: 5%; --x: 14px; --y: 10px; --dur: 7s;">Грех №1: пошла играть в пати без тебя</div>
+    <div class="floating-sin" style="top: 14%; right: 7%; --x: -18px; --y: 12px; --dur: 9s;">Грех №2: убила огонёк в тиктоке</div>
+    <div class="floating-sin" style="bottom: 17%; left: 8%; --x: 18px; --y: -14px; --dur: 8.5s;">Грех №3: я женщина</div>
+    <div class="floating-sin" style="bottom: 8%; right: 10%; --x: -16px; --y: -8px; --dur: 6.8s;">Грех №4: слишком прекрасна и опасна</div>
+    <div class="floating-sin" style="top: 34%; left: 2%; --x: 10px; --y: -16px; --dur: 7.6s;">Грех №5: ответила не сразу, потому что легенда</div>
+    <div class="floating-sin" style="top: 60%; right: 4%; --x: -12px; --y: 10px; --dur: 8.7s;">Грех №6: выбрала хаос и милоту одновременно</div>
+
+    <div class="floating-sticker sticker-a" style="top: 8%; left: 22%; --stickerDur: 5.7s;">⭐ ML VIBE</div>
+    <div class="floating-sticker sticker-b" style="top: 22%; right: 19%; --stickerDur: 6.5s;">⚔️ MVP</div>
+    <div class="floating-sticker sticker-c" style="bottom: 18%; left: 20%; --stickerDur: 7.2s;">💙 savage queen</div>
+    <div class="floating-sticker sticker-b" style="bottom: 16%; right: 22%; --stickerDur: 5.4s;">🛡️ roam</div>
+    <div class="floating-sticker sticker-a" style="top: 68%; left: 72%; --stickerDur: 6.8s;">✨ star girl</div>
+
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-card">
+        <h2>Искупление принято 💖</h2>
+        <p>
+          Суд высших сил постановил: вина признана, милость возможна,
+          наказание заменяется на нежность, мемы и один шанс на прощение.
+        </p>
+        <button class="btn close-btn" id="closeBtn">Ладно, прощаю почти полностью ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const notice = document.getElementById('notice');
+    const overlay = document.getElementById('successOverlay');
+    const closeBtn = document.getElementById('closeBtn');
+
+    const funnyLines = [
+      'Не-а. Кнопка «нет» сегодня на максимальной гордости.',
+      'Королеву поймать нельзя. Она уже ушла в бок.',
+      'Попытка нажать «нет» зафиксирована и осуждена.',
+      'Кнопка «нет» снова уклонилась как профи.',
+      'Слишком медленно. Королевская кнопка сбежала.',
+      'Сегодня доступен только путь признания 💘'
+    ];
+
+    let moveCount = 0;
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function moveNoButton(forceRandom = false) {
+      const padding = 12;
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = window.innerWidth - btnRect.width - padding;
+      const maxY = window.innerHeight - btnRect.height - padding;
+
+      let nextX;
+      let nextY;
+
+      if (forceRandom) {
+        nextX = Math.random() * maxX;
+        nextY = Math.random() * maxY;
+      } else {
+        const card = document.querySelector('.center-card').getBoundingClientRect();
+        const side = Math.floor(Math.random() * 4);
+        if (side === 0) {
+          nextX = Math.random() * maxX;
+          nextY = padding;
+        } else if (side === 1) {
+          nextX = maxX;
+          nextY = Math.random() * maxY;
+        } else if (side === 2) {
+          nextX = Math.random() * maxX;
+          nextY = maxY;
+        } else {
+          nextX = padding;
+          nextY = Math.random() * maxY;
+        }
+
+        const overlapsCard =
+          nextX < card.right + 10 &&
+          nextX + btnRect.width > card.left - 10 &&
+          nextY < card.bottom + 10 &&
+          nextY + btnRect.height > card.top - 10;
+
+        if (overlapsCard) {
+          nextX = Math.random() * maxX;
+          nextY = Math.random() * maxY;
+        }
+      }
+
+      nextX = clamp(nextX, padding, maxX);
+      nextY = clamp(nextY, padding, maxY);
+
+      noBtn.style.left = `${nextX}px`;
+      noBtn.style.top = `${nextY}px`;
+      noBtn.style.right = 'auto';
+      noBtn.style.bottom = 'auto';
+    }
+
+    function evadeFromPointer(clientX, clientY) {
+      const rect = noBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const dx = clientX - centerX;
+      const dy = clientY - centerY;
+      const distance = Math.hypot(dx, dy);
+
+      if (distance < 130) {
+        const push = 180;
+        const angle = Math.atan2(dy, dx);
+        const targetX = centerX - Math.cos(angle) * push - rect.width / 2;
+        const targetY = centerY - Math.sin(angle) * push - rect.height / 2;
+
+        const maxX = window.innerWidth - rect.width - 12;
+        const maxY = window.innerHeight - rect.height - 12;
+
+        noBtn.style.left = `${clamp(targetX, 12, maxX)}px`;
+        noBtn.style.top = `${clamp(targetY, 12, maxY)}px`;
+        noBtn.style.right = 'auto';
+        noBtn.style.bottom = 'auto';
+
+        moveCount++;
+        notice.textContent = funnyLines[moveCount % funnyLines.length];
+      }
+    }
+
+    document.addEventListener('mousemove', (e) => evadeFromPointer(e.clientX, e.clientY));
+
+    document.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      if (touch) moveNoButton(true);
+    }, { passive: true });
+
+    noBtn.addEventListener('mouseenter', () => moveNoButton(true));
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton(true);
+      moveCount++;
+      notice.textContent = funnyLines[moveCount % funnyLines.length];
+    });
+
+    yesBtn.addEventListener('click', () => {
+      overlay.classList.add('show');
+      blastHearts();
+      notice.textContent = 'Признание принято. Приговор смягчён по любви.';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('show');
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('show');
+    });
+
+    window.addEventListener('resize', () => moveNoButton(true));
+
+    function createFallingItem(content, size, left, duration, delay = 0) {
+      const item = document.createElement('div');
+      item.className = 'falling-item';
+      item.textContent = content;
+      item.style.left = left + 'vw';
+      item.style.setProperty('--size', size + 'px');
+      item.style.animationDuration = duration + 's';
+      item.style.animationDelay = delay + 's';
+      stage.appendChild(item);
+
+      setTimeout(() => item.remove(), (duration + delay) * 1000 + 800);
+    }
+
+    function spawnRain() {
+      const symbols = ['💖','🌸','🌷','✨','🩷','🌺','💘','⭐','🪷'];
+      const amount = window.innerWidth < 768 ? 12 : 18;
+      for (let i = 0; i < amount; i++) {
+        const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+        const size = 18 + Math.random() * 20;
+        const left = Math.random() * 100;
+        const duration = 8 + Math.random() * 7;
+        const delay = Math.random() * 2.6;
+        createFallingItem(symbol, size, left, duration, delay);
+      }
+    }
+
+    function blastHearts() {
+      const symbols = ['💖','💘','✨','🌸','👑','💞'];
+      for (let i = 0; i < 28; i++) {
+        const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+        const size = 22 + Math.random() * 24;
+        const left = 35 + Math.random() * 30;
+        const duration = 3 + Math.random() * 2.5;
+        createFallingItem(symbol, size, left, duration, 0);
+      }
+    }
+
+    function addSparkles() {
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.setProperty('--blink', (1.5 + Math.random() * 2.8) + 's');
+        stage.appendChild(s);
+      }
+    }
+
+    addSparkles();
+    spawnRain();
+    setInterval(spawnRain, 2200);
+    setTimeout(() => moveNoButton(true), 180);
+  </script>
+</body>
+</html>
